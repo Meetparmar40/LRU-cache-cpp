@@ -1,4 +1,5 @@
-cmake_minimum_required(VERSION 2.8)
+cmake_minimum_required(VERSION 3.10...3.28)
+
 
 project(CPP-LRU_CACHE)
 
@@ -16,7 +17,7 @@ include_directories(
 
 add_executable(
     cpp-lru-cache-test
-    src/test)
+    src/test.cpp)
 
 add_dependencies(cpp-lru-cache-test googletest)
 
@@ -29,7 +30,7 @@ target_link_libraries(
 set_target_properties(cpp-lru-cache-test PROPERTIES
     PREFIX ""
     SUFFIX ""
-    COMPILE_FLAGS "-std=c++0x -W -Wall -pedantic")
+    COMPILE_FLAGS "-std=gnu++11 -W -Wall -pedantic")
 
 set(CMAKE_CXX_FLAGS_DEBUG "-O0 -g3")
 set(CMAKE_CSS_FLAGS_RELEASE "-03 -g")

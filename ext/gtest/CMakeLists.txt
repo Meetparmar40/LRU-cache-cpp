@@ -1,4 +1,5 @@
-cmake_minimum_required(VERSION 2.8)
+cmake_minimum_required(VERSION 3.10...3.28)
+
 project(gtest_builder C CXX)
 include(ExternalProject)
 
@@ -9,6 +10,7 @@ ExternalProject_Add(googletest
                -DCMAKE_ARCHIVE_OUTPUT_DIRECTORY_RELEASE:PATH=ReleaseLibs
                -DCMAKE_CXX_FLAGS=${MSVC_COMPILER_DEFS}
                -Dgtest_force_shared_crt=ON
+               -DCMAKE_POLICY_VERSION_MINIMUM=3.5
      PREFIX "${CMAKE_CURRENT_BINARY_DIR}"
     INSTALL_COMMAND ""
     UPDATE_COMMAND ""
